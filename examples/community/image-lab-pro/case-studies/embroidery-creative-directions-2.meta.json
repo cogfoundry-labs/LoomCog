@@ -1,7 +1,7 @@
 {
   "slug": "embroidery-creative-directions-2",
   "title": "Original Photograph × Fiber Embroidery, Run 2",
-  "summary": "The same photograph, six creative directions and three models: 54 posters, with her skin stitched as a straight cross-stitch grid.",
+  "summary": "The same photograph, six creative directions and three models: 54 posters, with the original photo above and its hand-embroidered twin below.",
   "group_by": "direction",
   "trigger": "use Image Lab Pro, and explore creative directions",
   "groups": {
@@ -34,44 +34,64 @@
   "batches": {
     "1": {
       "title": "Full run",
-      "note": "54 images, 9 per direction, across three models"
+      "note": "54 images, 9 per direction, across three models; 42 are shown"
+    },
+    "2": {
+      "title": "First MAI Image 2.7 set",
+      "note": "12 images to replace the 12 from Nano Banana 3; none are shown, because her skin did not match the other images"
+    },
+    "3": {
+      "title": "First MAI redos",
+      "note": "3 of those made again; none are shown"
+    },
+    "4": {
+      "title": "MAI Image 2.7 with a stitch sample",
+      "note": "The same 12 made again with a close-up to copy the stitches from; 9 are shown"
+    },
+    "5": {
+      "title": "Last redos",
+      "note": "3 of those made again to fix two spelling mistakes, an added belt and threads across her arm; all 3 are shown"
     }
   },
   "check_labels": [
     "Only the allowed text, spelled exactly",
     "Top half matches the photo",
-    "Same woman, real embroidery, smooth skin",
+    "Same woman, real embroidery, skin on a straight grid",
     "Clean 50/50 seam",
     "Direction is distinct",
     "Face and hands kept clear"
   ],
   "caveats": [
     {
-      "title": "The GPT Image top halves are a redraw, not the original photo.",
-      "text": "The GPT Image models redraw the photograph closely but not pixel for pixel. Pasting the original photo over the top half, a local step after generation, gives an exact copy; this page does that only for the Nano Banana 3 images."
+      "title": "12 images were replaced after the first run.",
+      "text": "The first run used Nano Banana 3 for 12 images. It stretched the photo in all 12, and about 9 looked like a near-photo in a box. MAI Image 2.7 replaced them on 2026-12-21, keeping each image's direction, layout, accent colour, thread finish and skin option. It took two rounds, and the total cost includes every image that was replaced or not used."
     },
     {
-      "title": "Nano Banana 3's top halves are the original photo, pasted in.",
-      "text": "Nano Banana 3 stretched the 16:9 photo about 1.13 to 1.2 times taller to fill its 3:2 top half, in all 12 of its images. On this page those 12 show the original photo pasted over the top half after generation, scaled to the half's height and trimmed 7.8% at each side, never stretched. In 4 of them (r145, r154, r181, r190) the embroidered woman was copied from the stretched version and is about 1.1 times taller; pasting cannot fix that. The GPT Image images are shown as generated."
+      "title": "MAI Image 2.7 copied its stitches from GPT Image.",
+      "text": "From wording alone, MAI Image 2.7 drew skin stitches that curved around her body. So its 12 images were made with a second picture: a close-up of a GPT Image 2.6 Sunburst result from this run, r049 for grid skin or r030 for all cross-stitch. Their stitch style is therefore borrowed, not the model's own. The stitches are still slightly larger, and the grid-skin images show crease lines on her raised palm, as r049 does."
     },
     {
-      "title": "The seam is not always at 50%.",
-      "text": "Nano Banana 3 put the split at exactly 50% in all 12 of its images, and 6 of the 42 GPT Image images did too. The other GPT Image images put it between about 40% and 47% of the height, most often near 44%, so their embroidered half is a little too tall."
+      "title": "Most images were finished after generation.",
+      "text": "In 47 of the 54 images the original photo was pasted over the top half. In 37 of those, 35 from GPT Image and 2 from MAI Image 2.7, the split was also moved to exactly 50%: the embroidered half was scaled down evenly, to between 84% and 94% of its size, and plain fabric from the same image was added at the sides. Nothing was stretched."
     },
     {
-      "title": "Nano Banana 3 often sets a near-photo in a box.",
-      "text": "In about 9 of its 12 images the lower half is a near-photographic picture in a rectangle on plain fabric, with plain printed type, rather than the direction's embroidery."
+      "title": "Seven GPT Image images are shown exactly as generated.",
+      "text": "r021, r100, r107, r121, r129 and r201 already had the split at 50%. In r200 the split stays at about 45%, because its palm trees run off the edge and added fabric would show. In these seven the top half is the model's close redraw of the photo, not the photo itself."
     },
     {
-      "title": "The models were not spread evenly over the options.",
-      "text": "GPT Image 2.5 Sunburst always got matte wool and peony blue, and Nano Banana 3 always got glossy silk. Comparing models by thread finish or accent colour is not fair in this run; by direction and skin option it is."
+      "title": "In r193 the skin grid is not straight.",
+      "text": "It tilts and curves with her face, which is what the brief tried to avoid. In r021 the stitches are uneven and bend slightly on her cheek. An earlier check passed both; they were caught when the skin was rechecked on all 54 images."
     },
     {
-      "title": "Scanned flat does not look scanned.",
-      "text": "The type differs, but the lint, hard side light and washed colour that make a scan rarely appear: most read as an ordinary poster on cream fabric."
+      "title": "Scanned flat does not fully look scanned.",
+      "text": "The type differs, but the hard side light and washed colour of a scan rarely appear in its nine images. r145 comes closest, with a stray thread and a few specks of lint."
+    },
+    {
+      "title": "The models cannot be compared fairly here.",
+      "text": "GPT Image 2.5 Sunburst always got matte wool and peony blue, and MAI Image 2.7 always got glossy silk. MAI Image 2.7 also got two pictures instead of one, the photo already placed on a 3:4 canvas plus the stitch sample, and longer instructions about her skin, hands, clothing and the wind threads. Its exact words therefore differ from those shown for each direction."
     }
   ],
-  "review_note": "Read by the assistant (Claude) on each image: the text at full size, the seam by measurement and then by eye, and the photo's proportions by fitting the original photo onto each top half.",
+  "review_note": "Read by the assistant (Claude) on each image: the text and the embroidered half, and the split by measurement and then by eye. On 2026-12-21 the skin was rechecked on all 54 images, close up and side by side. The skin check itself was also reworded that day: it first asked for skin as smooth as in the photo, but the creator chose a visible straight grid, so the images are now judged on that. By the first wording, many would not pass, because the grid and its gaps can be seen.",
   "row_tags": {
     "r049": "your pick"
   },
@@ -86,16 +106,18 @@
     },
     {
       "title": "Three models, one experiment",
-      "text": "The images were made with Nano Banana 3, GPT Image 2.5 Sunburst and GPT Image 2.6 Sunburst. Image Lab Pro ranks models on public Arena scores weighted for posters, with text rendering counting most, and only uses a model with a photo once a real call has confirmed its photo input. GPT Image 2.6 Sunburst made most of the images. Nano Banana 3 was added at the creator's request, and GPT Image 2.5 Sunburst stayed as the baseline from the first run. A short test dropped MAI Image 2.7, which returned a 16:9 picture instead of a 3:4 poster.\n\nImages were shared out between the models by a fixed rule that is not balanced across all the options, so this experiment is about creative exploration, not ranking models."
+      "text": "The images shown were made with GPT Image 2.6 Sunburst (30), GPT Image 2.5 Sunburst (12) and MAI Image 2.7 (12). Image Lab Pro ranks models on public Arena scores weighted for posters, with text rendering counting most, and only uses a model with a photo once a real call has confirmed its photo input.\n\nThe scores come from Arena's text-to-image leaderboard, arena.ai/leaderboard/image/text-to-image, as saved on 2026-12-16. They have two limits here: they measure making an image from text, not editing a photo, and they did not decide how many images each model got. A fixed sharing rule did, and it is not balanced across the options.\n\nMAI Image 2.7 was dropped at first, because it returned a 16:9 picture. It later replaced Nano Banana 3, which had been added at the creator's request but stretched the photo. Two things made that work: placing the photo on a 3:4 canvas so the model fills the empty half, and adding a close-up of a GPT Image result so it could copy the skin stitches. The second picture was sent with a small separate script, because Image Lab Pro sends one picture per request."
     },
     {
       "title": "Controlled execution and real costs",
-      "text": "Every image had a complete prompt and a recorded configuration. Before generation, all 54 images were priced at $2.51, locked under one fingerprint and explicitly approved, with a $3.20 spending limit.\n\nAll 54 completed without failures, for $2.49 in billed model costs. Earlier tests (about $0.44) and a later test of the stretch ($0.38) are not included."
+      "text": "Every image had a complete prompt and a recorded configuration, and each batch was priced, locked under a fingerprint and approved before it ran.\n\nThe first run made 54 images for $2.49. The first MAI Image 2.7 set and its redos cost $1.07, and the second set and its redos $1.19. The total is $4.75 for 84 images, of which 54 are shown. Tests are not included: about $0.44 before the run, $0.38 on the stretched photos and $1.21 on MAI Image 2.7."
     },
     {
-      "title": "Checking the results",
-      "text": "Every image was checked against six requirements, including exact text, the midpoint split and keeping the original photograph's proportions. The checks were read by an AI, the assistant that ran the experiment, not verified independently.\n\nNano Banana 3 stretched the original photograph vertically in all 12 of its images. Those 12 show the original photo restored after generation, fitted and cropped without stretching; in 4 of them the embroidered woman is still stretched. The other images are shown as generated. The other limitations, such as the seam missing 50% in 36 images, are listed in What to know."
+      "title": "Finishing and checking the results",
+      "text": "The models rarely kept the photo untouched or put the split exactly in the middle. Both were fixed locally, for free: the original photo was pasted back in 47 images, and the split was moved to 50% in 37 of them.\n\nEvery image was then checked against six requirements. 42 of the 54 pass all six, after those fixes. Ten are unsure: all nine in Scanned flat, and r021 for its skin. Two fail: r193 for its skin and r200 for its split. The checks were read by an AI, the assistant that ran the experiment, not verified independently."
     }
   ],
-  "method_intro": "One brief. Six creative directions. 216 possible combinations. 54 generated images across three models, for $2.49 in billed model costs.\n\nImage Lab Pro turns a creative brief into a structured experiment. This is not a model benchmark: each direction explores a different visual idea, and the models were not shared out for a balanced head-to-head comparison."
+  "method_intro": "One brief. Six creative directions. 216 possible combinations. 54 posters across three models, for $4.75 in billed model costs, including 30 images that were replaced or not used.\n\nImage Lab Pro turns a creative brief into a structured experiment. This is not a model benchmark: each direction explores a different visual idea, and the models were not shared out for a balanced head-to-head comparison.",
+  "generated_on": "2026-12-18 to 2026-12-21",
+  "canonical_url": "https://maxaibuilds.github.io/embroidery-creative-directions-2/"
 }
