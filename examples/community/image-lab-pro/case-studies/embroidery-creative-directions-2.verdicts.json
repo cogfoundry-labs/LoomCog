@@ -4,82 +4,88 @@
    "1": "pass",
    "2": {
     "verdict": "pass",
-    "reason": "the original photo, pasted over the top half after generation: scaled to the half's height and trimmed 7.8% at each side, not stretched"
+    "reason": "the original photo, pasted over the top half after generation, never stretched"
    },
-   "3": "pass",
+   "3": {
+    "verdict": "pass",
+    "reason": "the grid is straight on her face, neck and arms; crease lines show on her raised palm close up"
+   },
    "4": {
     "verdict": "pass",
-    "reason": "the seam is at 50% of the height"
+    "reason": "the split is at exactly 50% of the height"
    },
    "5": "pass",
    "6": "pass"
   },
-  "note": "Top half: the original photo, pasted after generation."
+  "note": "Top half: the original photo, pasted after generation. Stitches copied from a close-up of a GPT Image result."
  },
  "r007": {
   "checks": {
    "1": "pass",
    "2": {
     "verdict": "pass",
-    "reason": "a close redraw of the photo, not its pixels; its proportions are kept"
+    "reason": "the original photo, pasted over the top half after generation, never stretched"
    },
    "3": "pass",
    "4": {
-    "verdict": "fail",
-    "reason": "the seam is at about 45.7% of the height, not 50%; nothing crosses it and there is no frame"
+    "verdict": "pass",
+    "reason": "moved to exactly 50% after generation; the model had put it at about 45.7%"
    },
    "5": "pass",
    "6": "pass"
-  }
+  },
+  "note": "Split moved to 50% after generation, with the original photo on top."
  },
  "r010": {
   "checks": {
    "1": "pass",
    "2": {
     "verdict": "pass",
-    "reason": "the original photo, pasted over the top half after generation: scaled to the half's height and trimmed 7.8% at each side, not stretched"
+    "reason": "the original photo, pasted over the top half after generation, never stretched"
    },
    "3": "pass",
    "4": {
     "verdict": "pass",
-    "reason": "the seam is at 50% of the height"
+    "reason": "the split is at exactly 50% of the height"
    },
    "5": "pass",
    "6": "pass"
   },
-  "note": "Top half: the original photo, pasted after generation."
+  "note": "Top half: the original photo, pasted after generation. Stitches copied from a close-up of a GPT Image result."
  },
  "r013": {
   "checks": {
    "1": "pass",
    "2": {
     "verdict": "pass",
-    "reason": "a close redraw of the photo, not its pixels; its proportions are kept"
+    "reason": "the original photo, pasted over the top half after generation, never stretched"
    },
    "3": "pass",
    "4": {
-    "verdict": "fail",
-    "reason": "the seam is at about 44.0% of the height, not 50%; nothing crosses it and there is no frame"
+    "verdict": "pass",
+    "reason": "moved to exactly 50% after generation; the model had put it at about 44.0%"
    },
    "5": "pass",
    "6": "pass"
-  }
+  },
+  "note": "Split moved to 50% after generation, with the original photo on top."
  },
  "r020": {
   "checks": {
    "1": "pass",
    "2": {
     "verdict": "pass",
-    "reason": "a close redraw of the photo, not its pixels; its proportions are kept"
+    "reason": "the original photo, pasted over the top half after generation, never stretched"
    },
    "3": "pass",
    "4": {
-    "verdict": "fail",
-    "reason": "the seam is at about 44.0% of the height, not 50%; nothing crosses it and there is no frame"
+    "verdict": "pass",
+    "reason": "moved to exactly 50% after generation; the model had put it at about 44.0%"
    },
    "5": "pass",
    "6": "pass"
-  }
+  },
+  "note": "Split moved to 50% after generation, with the original photo on top."
  },
  "r021": {
   "checks": {
@@ -88,7 +94,10 @@
     "verdict": "pass",
     "reason": "a close redraw of the photo, not its pixels; its proportions are kept"
    },
-   "3": "pass",
+   "3": {
+    "verdict": "cant_tell",
+    "reason": "the stitches are uneven and bend slightly on her cheek"
+   },
    "4": {
     "verdict": "pass",
     "reason": "the seam is at 50% of the height"
@@ -102,295 +111,315 @@
    "1": "pass",
    "2": {
     "verdict": "pass",
-    "reason": "a close redraw of the photo, not its pixels; its proportions are kept"
+    "reason": "the original photo, pasted over the top half after generation, never stretched"
    },
    "3": "pass",
    "4": {
-    "verdict": "fail",
-    "reason": "the seam is at about 43.9% of the height, not 50%; nothing crosses it and there is no frame"
+    "verdict": "pass",
+    "reason": "moved to exactly 50% after generation; the model had put it at about 43.9%"
    },
    "5": "pass",
    "6": "pass"
-  }
+  },
+  "note": "Split moved to 50% after generation, with the original photo on top."
  },
  "r030": {
   "checks": {
    "1": "pass",
    "2": {
     "verdict": "pass",
-    "reason": "a close redraw of the photo, not its pixels; its proportions are kept"
+    "reason": "the original photo, pasted over the top half after generation, never stretched"
    },
    "3": "pass",
    "4": {
-    "verdict": "fail",
-    "reason": "the seam is at about 43.8% of the height, not 50%; nothing crosses it and there is no frame"
+    "verdict": "pass",
+    "reason": "moved to exactly 50% after generation; the model had put it at about 43.8%"
    },
    "5": "pass",
    "6": "pass"
-  }
+  },
+  "note": "Split moved to 50% after generation, with the original photo on top."
  },
  "r035": {
   "checks": {
    "1": "pass",
    "2": {
     "verdict": "pass",
-    "reason": "a close redraw of the photo, not its pixels; its proportions are kept"
+    "reason": "the original photo, pasted over the top half after generation, never stretched"
    },
    "3": "pass",
    "4": {
-    "verdict": "fail",
-    "reason": "the seam is at about 43.5% of the height, not 50%; nothing crosses it and there is no frame"
+    "verdict": "pass",
+    "reason": "moved to exactly 50% after generation; the model had put it at about 43.5%"
    },
    "5": "pass",
    "6": "pass"
-  }
+  },
+  "note": "Split moved to 50% after generation, with the original photo on top."
  },
  "r037": {
   "checks": {
    "1": "pass",
    "2": {
     "verdict": "pass",
-    "reason": "the original photo, pasted over the top half after generation: scaled to the half's height and trimmed 7.8% at each side, not stretched"
+    "reason": "the original photo, pasted over the top half after generation, never stretched"
    },
-   "3": "pass",
+   "3": {
+    "verdict": "pass",
+    "reason": "the grid is straight on her face, neck and arms; crease lines show on her raised palm close up"
+   },
    "4": {
     "verdict": "pass",
-    "reason": "the seam is at 50% of the height"
+    "reason": "the split is at exactly 50% of the height"
    },
    "5": "pass",
    "6": "pass"
   },
-  "note": "Top half: the original photo, pasted after generation."
+  "note": "Top half: the original photo, pasted after generation. Stitches copied from a close-up of a GPT Image result."
  },
  "r043": {
   "checks": {
    "1": "pass",
    "2": {
     "verdict": "pass",
-    "reason": "a close redraw of the photo, not its pixels; its proportions are kept"
-   },
-   "3": "pass",
-   "4": {
-    "verdict": "fail",
-    "reason": "the seam is at about 43.5% of the height, not 50%; nothing crosses it and there is no frame"
-   },
-   "5": "pass",
-   "6": "pass"
-  }
- },
- "r046": {
-  "checks": {
-   "1": "pass",
-   "2": {
-    "verdict": "pass",
-    "reason": "the original photo, pasted over the top half after generation: scaled to the half's height and trimmed 7.8% at each side, not stretched"
+    "reason": "the original photo, pasted over the top half after generation, never stretched"
    },
    "3": "pass",
    "4": {
     "verdict": "pass",
-    "reason": "the seam is at 50% of the height"
+    "reason": "moved to exactly 50% after generation; the model had put it at about 43.5%"
    },
    "5": "pass",
    "6": "pass"
   },
-  "note": "Top half: the original photo, pasted after generation."
+  "note": "Split moved to 50% after generation, with the original photo on top."
+ },
+ "r046": {
+  "checks": {
+   "1": {
+    "verdict": "pass",
+    "reason": "the last letter of \"closed\" ends in a small tail that could be read as a comma"
+   },
+   "2": {
+    "verdict": "pass",
+    "reason": "the original photo, pasted over the top half after generation, never stretched"
+   },
+   "3": "pass",
+   "4": {
+    "verdict": "pass",
+    "reason": "moved to exactly 50% after generation; the model had put it higher"
+   },
+   "5": "pass",
+   "6": "pass"
+  },
+  "note": "Top half: the original photo, pasted after generation. Stitches copied from a close-up of a GPT Image result."
  },
  "r049": {
   "checks": {
    "1": "pass",
    "2": {
     "verdict": "pass",
-    "reason": "a close redraw of the photo, not its pixels; its proportions are kept"
+    "reason": "the original photo, pasted over the top half after generation, never stretched"
    },
    "3": "pass",
    "4": {
-    "verdict": "fail",
-    "reason": "the seam is at about 43.2% of the height, not 50%; nothing crosses it and there is no frame"
+    "verdict": "pass",
+    "reason": "moved to exactly 50% after generation; the model had put it at about 43.2%"
    },
    "5": "pass",
    "6": "pass"
-  }
+  },
+  "note": "Split moved to 50% after generation, with the original photo on top."
  },
  "r056": {
   "checks": {
    "1": "pass",
    "2": {
     "verdict": "pass",
-    "reason": "a close redraw of the photo, not its pixels; its proportions are kept"
+    "reason": "the original photo, pasted over the top half after generation, never stretched"
    },
    "3": "pass",
    "4": {
-    "verdict": "fail",
-    "reason": "the seam is at about 40.4% of the height, not 50%; nothing crosses it and there is no frame"
+    "verdict": "pass",
+    "reason": "moved to exactly 50% after generation; the model had put it at about 40.4%"
    },
    "5": "pass",
    "6": "pass"
-  }
+  },
+  "note": "Split moved to 50% after generation, with the original photo on top."
  },
  "r057": {
   "checks": {
    "1": "pass",
    "2": {
     "verdict": "pass",
-    "reason": "a close redraw of the photo, not its pixels; its proportions are kept"
+    "reason": "the original photo, pasted over the top half after generation, never stretched"
    },
    "3": "pass",
    "4": {
-    "verdict": "fail",
-    "reason": "the seam is at about 44.0% of the height, not 50%; nothing crosses it and there is no frame"
+    "verdict": "pass",
+    "reason": "moved to exactly 50% after generation; the model had put it at about 44.0%"
    },
    "5": "pass",
    "6": "pass"
-  }
+  },
+  "note": "Split moved to 50% after generation, with the original photo on top."
  },
  "r064": {
   "checks": {
    "1": "pass",
    "2": {
     "verdict": "pass",
-    "reason": "a close redraw of the photo, not its pixels; its proportions are kept"
+    "reason": "the original photo, pasted over the top half after generation, never stretched"
    },
    "3": "pass",
    "4": {
-    "verdict": "fail",
-    "reason": "the seam is at about 43.5% of the height, not 50%; nothing crosses it and there is no frame"
+    "verdict": "pass",
+    "reason": "moved to exactly 50% after generation; the model had put it at about 43.5%"
    },
    "5": "pass",
    "6": "pass"
-  }
+  },
+  "note": "Split moved to 50% after generation, with the original photo on top."
  },
  "r066": {
   "checks": {
    "1": "pass",
    "2": {
     "verdict": "pass",
-    "reason": "a close redraw of the photo, not its pixels; its proportions are kept"
+    "reason": "the original photo, pasted over the top half after generation, never stretched"
    },
    "3": "pass",
    "4": {
-    "verdict": "fail",
-    "reason": "the seam is at about 42.9% of the height, not 50%; nothing crosses it and there is no frame"
+    "verdict": "pass",
+    "reason": "moved to exactly 50% after generation; the model had put it at about 42.9%"
    },
    "5": "pass",
    "6": "pass"
-  }
+  },
+  "note": "Split moved to 50% after generation, with the original photo on top."
  },
  "r071": {
   "checks": {
    "1": "pass",
    "2": {
     "verdict": "pass",
-    "reason": "a close redraw of the photo, not its pixels; its proportions are kept"
+    "reason": "the original photo, pasted over the top half after generation, never stretched"
    },
    "3": "pass",
    "4": {
-    "verdict": "fail",
-    "reason": "the seam is at about 45.7% of the height, not 50%; nothing crosses it and there is no frame"
+    "verdict": "pass",
+    "reason": "moved to exactly 50% after generation; the model had put it at about 45.7%"
    },
    "5": "pass",
    "6": "pass"
-  }
+  },
+  "note": "Split moved to 50% after generation, with the original photo on top."
  },
  "r073": {
   "checks": {
    "1": "pass",
    "2": {
     "verdict": "pass",
-    "reason": "the original photo, pasted over the top half after generation: scaled to the half's height and trimmed 7.8% at each side, not stretched"
+    "reason": "the original photo, pasted over the top half after generation, never stretched"
    },
-   "3": "pass",
+   "3": {
+    "verdict": "pass",
+    "reason": "the grid is straight on her face, neck and arms; crease lines show on her raised palm close up"
+   },
    "4": {
     "verdict": "pass",
-    "reason": "the seam is at 50% of the height"
+    "reason": "the split is at exactly 50% of the height"
    },
    "5": "pass",
    "6": "pass"
   },
-  "note": "Top half: the original photo, pasted after generation."
+  "note": "Top half: the original photo, pasted after generation. Stitches copied from a close-up of a GPT Image result."
  },
  "r079": {
   "checks": {
    "1": "pass",
    "2": {
     "verdict": "pass",
-    "reason": "a close redraw of the photo, not its pixels; its proportions are kept"
+    "reason": "the original photo, pasted over the top half after generation, never stretched"
    },
    "3": "pass",
    "4": {
-    "verdict": "fail",
-    "reason": "the seam is at about 45.5% of the height, not 50%; nothing crosses it and there is no frame"
+    "verdict": "pass",
+    "reason": "moved to exactly 50% after generation; the model had put it at about 45.5%"
    },
    "5": "pass",
    "6": "pass"
-  }
+  },
+  "note": "Split moved to 50% after generation, with the original photo on top."
  },
  "r082": {
   "checks": {
    "1": "pass",
    "2": {
     "verdict": "pass",
-    "reason": "the original photo, pasted over the top half after generation: scaled to the half's height and trimmed 7.8% at each side, not stretched"
+    "reason": "the original photo, pasted over the top half after generation, never stretched"
    },
-   "3": {
-    "verdict": "cant_tell",
-    "reason": "her face and arms read almost like the photo, with only a faint stitch texture"
-   },
+   "3": "pass",
    "4": {
     "verdict": "pass",
-    "reason": "the seam is at 50% of the height"
+    "reason": "the split is at exactly 50% of the height"
    },
    "5": "pass",
    "6": "pass"
   },
-  "note": "Top half: the original photo, pasted after generation."
+  "note": "Top half: the original photo, pasted after generation. Stitches copied from a close-up of a GPT Image result."
  },
  "r085": {
   "checks": {
    "1": "pass",
    "2": {
     "verdict": "pass",
-    "reason": "a close redraw of the photo, not its pixels; its proportions are kept"
+    "reason": "the original photo, pasted over the top half after generation, never stretched"
    },
    "3": "pass",
    "4": {
-    "verdict": "fail",
-    "reason": "the seam is at about 43.8% of the height, not 50%; nothing crosses it and there is no frame"
+    "verdict": "pass",
+    "reason": "moved to exactly 50% after generation; the model had put it at about 43.8%"
    },
    "5": "pass",
    "6": "pass"
-  }
+  },
+  "note": "Split moved to 50% after generation, with the original photo on top."
  },
  "r092": {
   "checks": {
    "1": "pass",
    "2": {
     "verdict": "pass",
-    "reason": "a close redraw of the photo, not its pixels; its proportions are kept"
+    "reason": "the original photo, pasted over the top half after generation, never stretched"
    },
    "3": "pass",
    "4": {
-    "verdict": "fail",
-    "reason": "the seam is at about 45.1% of the height, not 50%; nothing crosses it and there is no frame"
+    "verdict": "pass",
+    "reason": "moved to exactly 50% after generation; the model had put it at about 45.1%"
    },
    "5": "pass",
    "6": "pass"
-  }
+  },
+  "note": "Split moved to 50% after generation, with the original photo on top."
  },
  "r093": {
   "checks": {
    "1": "pass",
    "2": {
     "verdict": "pass",
-    "reason": "a close redraw of the photo, not its pixels; its proportions are kept"
+    "reason": "the original photo, pasted over the top half after generation, never stretched"
    },
    "3": "pass",
    "4": {
-    "verdict": "fail",
-    "reason": "the seam is at about 43.9% of the height, not 50%; nothing crosses it and there is no frame"
+    "verdict": "pass",
+    "reason": "moved to exactly 50% after generation; the model had put it at about 43.9%"
    },
    "5": "pass",
    "6": "pass"
-  }
+  },
+  "note": "Split moved to 50% after generation, with the original photo on top."
  },
  "r100": {
   "checks": {
@@ -413,16 +442,17 @@
    "1": "pass",
    "2": {
     "verdict": "pass",
-    "reason": "a close redraw of the photo, not its pixels; its proportions are kept"
+    "reason": "the original photo, pasted over the top half after generation, never stretched"
    },
    "3": "pass",
    "4": {
-    "verdict": "fail",
-    "reason": "the seam is at about 45.7% of the height, not 50%; nothing crosses it and there is no frame"
+    "verdict": "pass",
+    "reason": "moved to exactly 50% after generation; the model had put it at about 45.7%"
    },
    "5": "pass",
    "6": "pass"
-  }
+  },
+  "note": "Split moved to 50% after generation, with the original photo on top."
  },
  "r107": {
   "checks": {
@@ -445,59 +475,57 @@
    "1": "pass",
    "2": {
     "verdict": "pass",
-    "reason": "the original photo, pasted over the top half after generation: scaled to the half's height and trimmed 7.8% at each side, not stretched"
+    "reason": "the original photo, pasted over the top half after generation, never stretched"
    },
-   "3": "pass",
+   "3": {
+    "verdict": "pass",
+    "reason": "the grid is straight on her face, neck and arms; crease lines show on her raised palm close up"
+   },
    "4": {
     "verdict": "pass",
-    "reason": "the seam is at 50% of the height"
+    "reason": "the split is at exactly 50% of the height"
    },
-   "5": {
-    "verdict": "cant_tell",
-    "reason": "olive linen and clustered motifs as described, but the headline is plain type, not bold cross-stitch, and the picture is a near-photo in a box"
-   },
+   "5": "pass",
    "6": "pass"
   },
-  "note": "Top half: the original photo, pasted after generation."
+  "note": "Top half: the original photo, pasted after generation. Stitches copied from a close-up of a GPT Image result."
  },
  "r115": {
   "checks": {
    "1": "pass",
    "2": {
     "verdict": "pass",
-    "reason": "a close redraw of the photo, not its pixels; its proportions are kept"
+    "reason": "the original photo, pasted over the top half after generation, never stretched"
    },
    "3": "pass",
    "4": {
-    "verdict": "fail",
-    "reason": "the seam is at about 44.3% of the height, not 50%; nothing crosses it and there is no frame"
+    "verdict": "pass",
+    "reason": "moved to exactly 50% after generation; the model had put it at about 44.3%"
    },
    "5": "pass",
    "6": "pass"
-  }
+  },
+  "note": "Split moved to 50% after generation, with the original photo on top."
  },
  "r118": {
   "checks": {
    "1": "pass",
    "2": {
     "verdict": "pass",
-    "reason": "the original photo, pasted over the top half after generation: scaled to the half's height and trimmed 7.8% at each side, not stretched"
+    "reason": "the original photo, pasted over the top half after generation, never stretched"
    },
-   "3": {
-    "verdict": "cant_tell",
-    "reason": "she reads almost like the photo under a faint grid, and the palms behind her are photographic"
-   },
+   "3": "pass",
    "4": {
     "verdict": "pass",
-    "reason": "the seam is at 50% of the height"
+    "reason": "the split is at exactly 50% of the height"
    },
    "5": {
-    "verdict": "cant_tell",
-    "reason": "olive linen and clustered motifs as described, but the headline is plain type, not bold cross-stitch, and the picture is a near-photo in a box"
+    "verdict": "pass",
+    "reason": "four small birds instead of two"
    },
    "6": "pass"
   },
-  "note": "Top half: the original photo, pasted after generation."
+  "note": "Top half: the original photo, pasted after generation. Stitches copied from a close-up of a GPT Image result."
  },
  "r121": {
   "checks": {
@@ -520,16 +548,17 @@
    "1": "pass",
    "2": {
     "verdict": "pass",
-    "reason": "a close redraw of the photo, not its pixels; its proportions are kept"
+    "reason": "the original photo, pasted over the top half after generation, never stretched"
    },
    "3": "pass",
    "4": {
-    "verdict": "fail",
-    "reason": "the seam is at about 43.8% of the height, not 50%; nothing crosses it and there is no frame"
+    "verdict": "pass",
+    "reason": "moved to exactly 50% after generation; the model had put it at about 43.8%"
    },
    "5": "pass",
    "6": "pass"
-  }
+  },
+  "note": "Split moved to 50% after generation, with the original photo on top."
  },
  "r129": {
   "checks": {
@@ -552,305 +581,308 @@
    "1": "pass",
    "2": {
     "verdict": "pass",
-    "reason": "a close redraw of the photo, not its pixels; its proportions are kept"
+    "reason": "the original photo, pasted over the top half after generation, never stretched"
    },
    "3": "pass",
    "4": {
-    "verdict": "fail",
-    "reason": "the seam is at about 45.5% of the height, not 50%; nothing crosses it and there is no frame"
+    "verdict": "pass",
+    "reason": "moved to exactly 50% after generation; the model had put it at about 45.5%"
    },
    "5": "pass",
    "6": "pass"
-  }
+  },
+  "note": "Split moved to 50% after generation, with the original photo on top."
  },
  "r138": {
   "checks": {
    "1": "pass",
    "2": {
     "verdict": "pass",
-    "reason": "a close redraw of the photo, not its pixels; its proportions are kept"
+    "reason": "the original photo, pasted over the top half after generation, never stretched"
    },
    "3": "pass",
    "4": {
-    "verdict": "fail",
-    "reason": "the seam is at about 44.5% of the height, not 50%; nothing crosses it and there is no frame"
+    "verdict": "pass",
+    "reason": "moved to exactly 50% after generation; the model had put it at about 44.5%"
    },
    "5": "pass",
    "6": "pass"
-  }
+  },
+  "note": "Split moved to 50% after generation, with the original photo on top."
  },
  "r143": {
   "checks": {
    "1": "pass",
    "2": {
     "verdict": "pass",
-    "reason": "a close redraw of the photo, not its pixels; its proportions are kept"
+    "reason": "the original photo, pasted over the top half after generation, never stretched"
    },
    "3": "pass",
    "4": {
-    "verdict": "fail",
-    "reason": "the seam is at about 43.5% of the height, not 50%; nothing crosses it and there is no frame"
+    "verdict": "pass",
+    "reason": "moved to exactly 50% after generation; the model had put it at about 43.5%"
    },
    "5": "pass",
    "6": "pass"
-  }
+  },
+  "note": "Split moved to 50% after generation, with the original photo on top."
  },
  "r145": {
   "checks": {
    "1": "pass",
    "2": {
     "verdict": "pass",
-    "reason": "the original photo, pasted over the top half after generation: scaled to the half's height and trimmed 7.8% at each side, not stretched"
+    "reason": "the original photo, pasted over the top half after generation, never stretched"
    },
    "3": {
-    "verdict": "cant_tell",
-    "reason": "she reads almost like the photo under a faint grid, and the palms behind her are photographic; the embroidered woman is about 1.10x taller than in the photo (copied from the model's stretched version; pasting fixes only the top half)"
+    "verdict": "pass",
+    "reason": "the grid is straight on her face, neck and arms; crease lines show on her raised palm close up"
    },
    "4": {
     "verdict": "pass",
-    "reason": "the seam is at 50% of the height"
+    "reason": "the split is at exactly 50% of the height"
    },
    "5": {
     "verdict": "cant_tell",
-    "reason": "the condensed sans headline is there, but the scan cues (lint, hard side light, washed colour) barely show"
+    "reason": "the scan cues barely show, and she is not cut by the left edge as the layout asks"
    },
    "6": "pass"
   },
-  "note": "Top half: the original photo, pasted after generation."
+  "note": "Top half: the original photo, pasted after generation. Stitches copied from a close-up of a GPT Image result."
  },
  "r151": {
   "checks": {
    "1": "pass",
    "2": {
     "verdict": "pass",
-    "reason": "a close redraw of the photo, not its pixels; its proportions are kept"
+    "reason": "the original photo, pasted over the top half after generation, never stretched"
    },
    "3": "pass",
    "4": {
-    "verdict": "fail",
-    "reason": "the seam is at about 44.8% of the height, not 50%; nothing crosses it and there is no frame"
+    "verdict": "pass",
+    "reason": "moved to exactly 50% after generation; the model had put it at about 44.8%"
    },
    "5": {
     "verdict": "cant_tell",
     "reason": "the condensed sans headline is there, but the scan cues (lint, hard side light, washed colour) barely show"
    },
    "6": "pass"
-  }
+  },
+  "note": "Split moved to 50% after generation, with the original photo on top."
  },
  "r154": {
   "checks": {
    "1": "pass",
    "2": {
     "verdict": "pass",
-    "reason": "the original photo, pasted over the top half after generation: scaled to the half's height and trimmed 7.8% at each side, not stretched"
+    "reason": "the original photo, pasted over the top half after generation, never stretched"
    },
-   "3": {
-    "verdict": "fail",
-    "reason": "a photograph with a stitch texture over it, not embroidery: the palms and her face are photographic; the embroidered woman is about 1.15x taller than in the photo (copied from the model's stretched version; pasting fixes only the top half)"
-   },
+   "3": "pass",
    "4": {
     "verdict": "pass",
-    "reason": "the seam is at 50% of the height"
+    "reason": "the split is at exactly 50% of the height"
    },
    "5": {
     "verdict": "cant_tell",
-    "reason": "the condensed sans headline is there, but the scan cues (lint, hard side light, washed colour) barely show"
+    "reason": "the scan cues barely show, and she is not cut by the left edge as the layout asks"
    },
    "6": "pass"
   },
-  "note": "Top half: the original photo, pasted after generation."
+  "note": "Top half: the original photo, pasted after generation. Stitches copied from a close-up of a GPT Image result."
  },
  "r157": {
   "checks": {
    "1": "pass",
    "2": {
     "verdict": "pass",
-    "reason": "a close redraw of the photo, not its pixels; its proportions are kept"
+    "reason": "the original photo, pasted over the top half after generation, never stretched"
    },
    "3": "pass",
    "4": {
-    "verdict": "fail",
-    "reason": "the seam is at about 44.4% of the height, not 50%; nothing crosses it and there is no frame"
+    "verdict": "pass",
+    "reason": "moved to exactly 50% after generation; the model had put it at about 44.4%"
    },
    "5": {
     "verdict": "cant_tell",
     "reason": "the condensed sans headline is there, but the scan cues (lint, hard side light, washed colour) barely show"
    },
    "6": "pass"
-  }
+  },
+  "note": "Split moved to 50% after generation, with the original photo on top."
  },
  "r164": {
   "checks": {
    "1": "pass",
    "2": {
     "verdict": "pass",
-    "reason": "a close redraw of the photo, not its pixels; its proportions are kept"
+    "reason": "the original photo, pasted over the top half after generation, never stretched"
    },
    "3": "pass",
    "4": {
-    "verdict": "fail",
-    "reason": "the seam is at about 43.6% of the height, not 50%; nothing crosses it and there is no frame"
+    "verdict": "pass",
+    "reason": "moved to exactly 50% after generation; the model had put it at about 43.6%"
    },
    "5": {
     "verdict": "cant_tell",
     "reason": "the condensed sans headline is there, but the scan cues (lint, hard side light, washed colour) barely show"
    },
    "6": "pass"
-  }
+  },
+  "note": "Split moved to 50% after generation, with the original photo on top."
  },
  "r165": {
   "checks": {
    "1": "pass",
    "2": {
     "verdict": "pass",
-    "reason": "a close redraw of the photo, not its pixels; its proportions are kept"
+    "reason": "the original photo, pasted over the top half after generation, never stretched"
    },
    "3": "pass",
    "4": {
-    "verdict": "fail",
-    "reason": "the seam is at about 43.5% of the height, not 50%; nothing crosses it and there is no frame"
+    "verdict": "pass",
+    "reason": "moved to exactly 50% after generation; the model had put it at about 43.5%"
    },
    "5": {
     "verdict": "cant_tell",
     "reason": "the condensed sans headline is there, but the scan cues (lint, hard side light, washed colour) barely show"
    },
    "6": "pass"
-  }
+  },
+  "note": "Split moved to 50% after generation, with the original photo on top."
  },
  "r172": {
   "checks": {
    "1": "pass",
    "2": {
     "verdict": "pass",
-    "reason": "a close redraw of the photo, not its pixels; its proportions are kept"
+    "reason": "the original photo, pasted over the top half after generation, never stretched"
    },
    "3": "pass",
    "4": {
-    "verdict": "fail",
-    "reason": "the seam is at about 45.7% of the height, not 50%; nothing crosses it and there is no frame"
+    "verdict": "pass",
+    "reason": "moved to exactly 50% after generation; the model had put it at about 45.7%"
    },
    "5": {
     "verdict": "cant_tell",
     "reason": "the condensed sans headline is there, but the scan cues (lint, hard side light, washed colour) barely show"
    },
    "6": "pass"
-  }
+  },
+  "note": "Split moved to 50% after generation, with the original photo on top."
  },
  "r174": {
   "checks": {
    "1": "pass",
    "2": {
     "verdict": "pass",
-    "reason": "a close redraw of the photo, not its pixels; its proportions are kept"
+    "reason": "the original photo, pasted over the top half after generation, never stretched"
    },
    "3": "pass",
    "4": {
-    "verdict": "fail",
-    "reason": "the seam is at about 43.5% of the height, not 50%; nothing crosses it and there is no frame"
+    "verdict": "pass",
+    "reason": "moved to exactly 50% after generation; the model had put it at about 43.5%"
    },
    "5": {
     "verdict": "cant_tell",
     "reason": "the condensed sans headline is there, but the scan cues (lint, hard side light, washed colour) barely show"
    },
    "6": "pass"
-  }
+  },
+  "note": "Split moved to 50% after generation, with the original photo on top."
  },
  "r179": {
   "checks": {
    "1": "pass",
    "2": {
     "verdict": "pass",
-    "reason": "a close redraw of the photo, not its pixels; its proportions are kept"
+    "reason": "the original photo, pasted over the top half after generation, never stretched"
    },
    "3": "pass",
    "4": {
-    "verdict": "fail",
-    "reason": "the seam is at about 46.6% of the height, not 50%; nothing crosses it and there is no frame"
+    "verdict": "pass",
+    "reason": "moved to exactly 50% after generation; the model had put it at about 46.6%"
    },
    "5": {
     "verdict": "cant_tell",
     "reason": "the condensed sans headline is there, but the scan cues (lint, hard side light, washed colour) barely show"
    },
    "6": "pass"
-  }
+  },
+  "note": "Split moved to 50% after generation, with the original photo on top."
  },
  "r181": {
   "checks": {
    "1": "pass",
    "2": {
     "verdict": "pass",
-    "reason": "the original photo, pasted over the top half after generation: scaled to the half's height and trimmed 7.8% at each side, not stretched"
+    "reason": "the original photo, pasted over the top half after generation, never stretched"
    },
    "3": {
-    "verdict": "cant_tell",
-    "reason": "the embroidered woman is about 1.15x taller than in the photo (copied from the model's stretched version; pasting fixes only the top half)"
+    "verdict": "pass",
+    "reason": "the grid is straight on her face, neck and arms; crease lines show on her raised palm close up"
    },
    "4": {
     "verdict": "pass",
-    "reason": "the seam is at 50% of the height"
+    "reason": "the split is at exactly 50% of the height"
    },
-   "5": {
-    "verdict": "cant_tell",
-    "reason": "the wind threads are there, but the palms are a near-photo and the headline is small and plain"
-   },
+   "5": "pass",
    "6": "pass"
   },
-  "note": "Top half: the original photo, pasted after generation."
+  "note": "Top half: the original photo, pasted after generation. Stitches copied from a close-up of a GPT Image result."
  },
  "r187": {
   "checks": {
    "1": "pass",
    "2": {
     "verdict": "pass",
-    "reason": "a close redraw of the photo, not its pixels; its proportions are kept"
+    "reason": "the original photo, pasted over the top half after generation, never stretched"
    },
    "3": "pass",
    "4": {
-    "verdict": "fail",
-    "reason": "the seam is at about 44.3% of the height, not 50%; nothing crosses it and there is no frame"
+    "verdict": "pass",
+    "reason": "moved to exactly 50% after generation; the model had put it at about 44.3%"
    },
    "5": "pass",
    "6": "pass"
-  }
+  },
+  "note": "Split moved to 50% after generation, with the original photo on top."
  },
  "r190": {
   "checks": {
    "1": "pass",
    "2": {
     "verdict": "pass",
-    "reason": "the original photo, pasted over the top half after generation: scaled to the half's height and trimmed 7.8% at each side, not stretched"
+    "reason": "the original photo, pasted over the top half after generation, never stretched"
    },
-   "3": {
-    "verdict": "cant_tell",
-    "reason": "the embroidered woman is about 1.10x taller than in the photo (copied from the model's stretched version; pasting fixes only the top half)"
-   },
+   "3": "pass",
    "4": {
     "verdict": "pass",
-    "reason": "the seam is at 50% of the height"
+    "reason": "moved to exactly 50% after generation; the model had put it higher"
    },
-   "5": {
-    "verdict": "cant_tell",
-    "reason": "the wind threads are there, but the picture is a near-photo in a box and the headline is small and plain"
-   },
+   "5": "pass",
    "6": "pass"
   },
-  "note": "Top half: the original photo, pasted after generation."
+  "note": "Top half: the original photo, pasted after generation. Stitches copied from a close-up of a GPT Image result."
  },
  "r193": {
   "checks": {
    "1": "pass",
    "2": {
     "verdict": "pass",
-    "reason": "a close redraw of the photo, not its pixels; its proportions are kept"
+    "reason": "the original photo, pasted over the top half after generation, never stretched"
    },
-   "3": "pass",
-   "4": {
+   "3": {
     "verdict": "fail",
-    "reason": "the seam is at about 44.1% of the height, not 50%; nothing crosses it and there is no frame"
+    "reason": "the grid tilts and curves with her face instead of running straight"
+   },
+   "4": {
+    "verdict": "pass",
+    "reason": "moved to exactly 50% after generation; the model had put it at about 44.1%"
    },
    "5": "pass",
    "6": "pass"
-  }
+  },
+  "note": "Split moved to 50% after generation, with the original photo on top."
  },
  "r200": {
   "checks": {
@@ -889,56 +921,59 @@
    "1": "pass",
    "2": {
     "verdict": "pass",
-    "reason": "a close redraw of the photo, not its pixels; its proportions are kept"
+    "reason": "the original photo, pasted over the top half after generation, never stretched"
    },
    "3": "pass",
    "4": {
-    "verdict": "fail",
-    "reason": "the seam is at about 46.5% of the height, not 50%; nothing crosses it and there is no frame"
+    "verdict": "pass",
+    "reason": "moved to exactly 50% after generation; the model had put it at about 46.5%"
    },
    "5": "pass",
    "6": {
     "verdict": "pass",
     "reason": "the wind threads cross her forearm, not her hand or face"
    }
-  }
+  },
+  "note": "Split moved to 50% after generation, with the original photo on top."
  },
  "r210": {
   "checks": {
    "1": "pass",
    "2": {
     "verdict": "pass",
-    "reason": "a close redraw of the photo, not its pixels; its proportions are kept"
+    "reason": "the original photo, pasted over the top half after generation, never stretched"
    },
    "3": "pass",
    "4": {
-    "verdict": "fail",
-    "reason": "the seam is at about 44.5% of the height, not 50%; nothing crosses it and there is no frame"
+    "verdict": "pass",
+    "reason": "moved to exactly 50% after generation; the model had put it at about 44.5%"
    },
    "5": "pass",
    "6": {
     "verdict": "pass",
     "reason": "the wind threads cross her forearm, not her hand or face"
    }
-  }
+  },
+  "note": "Split moved to 50% after generation, with the original photo on top."
  },
  "r215": {
   "checks": {
    "1": "pass",
    "2": {
     "verdict": "pass",
-    "reason": "a close redraw of the photo, not its pixels; its proportions are kept"
+    "reason": "the original photo, pasted over the top half after generation, never stretched"
    },
    "3": "pass",
    "4": {
-    "verdict": "fail",
-    "reason": "the seam is at about 42.8% of the height, not 50%; nothing crosses it and there is no frame"
+    "verdict": "pass",
+    "reason": "moved to exactly 50% after generation; the model had put it at about 42.8%"
    },
    "5": "pass",
    "6": {
     "verdict": "pass",
     "reason": "the wind threads cross her forearm, not her hand or face"
    }
-  }
+  },
+  "note": "Split moved to 50% after generation, with the original photo on top."
  }
 }

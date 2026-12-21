@@ -20,7 +20,7 @@ when the run used a Trend Scan, its Trend Sheet (`.trends.json`). The plan, the 
 | Slug | Brief | Run | Hosted |
 |---|---|---|---|
 | [`embroidery-creative-directions`](./embroidery-creative-directions/) | A 3:4 poster that keeps the top half of a travel photograph and reimagines the bottom half as fiber embroidery | Creative Direction, 4 directions (two trend-inspired), 32 images on GPT Image 2.5 Sunburst, $0.8373 | [page](https://maxaibuilds.github.io/embroidery-creative-directions/) |
-| [`embroidery-creative-directions-2`](./embroidery-creative-directions-2/) | The same photograph and brief, run again with the skin stitched as a straight grid | Creative Direction, 6 directions (three trend-inspired, one wildcard), 54 images on Nano Banana 3, GPT Image 2.5 Sunburst and GPT Image 2.6 Sunburst, $2.4901. The 12 Nano Banana 3 images show the original photo pasted over the top half after generation | not yet |
+| [`embroidery-creative-directions-2`](./embroidery-creative-directions-2/) | The same photograph and brief, run again with the skin stitched as a straight grid | Creative Direction, 6 directions (three trend-inspired, one wildcard), 54 images shown of 84 generated, on MAI Image 2.7, GPT Image 2.5 Sunburst and GPT Image 2.6 Sunburst, $4.7529. Most were finished after generation: the original photo pasted over the top half in 47, and the split moved to the middle in 37 | [page](https://maxaibuilds.github.io/embroidery-creative-directions-2/) |
 
 Both embroidery case studies show a real person. Each was published only after the right to publish it was confirmed
 (`acknowledge-person --publish`).
