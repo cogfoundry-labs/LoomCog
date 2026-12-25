@@ -53,8 +53,8 @@ func readInitialSubscriptionTiersFile(path string) ([]initialSubscriptionTierReq
 			return nil, fmt.Errorf("subscription tier %d: price is required; use amount \"0\" for a free tier", i+1)
 		}
 		tier.Price.Currency = strings.ToUpper(strings.TrimSpace(tier.Price.Currency))
-		if tier.Price.Currency != "CNY" {
-			return nil, fmt.Errorf("subscription tier %d: price.currency must be CNY", i+1)
+		if tier.Price.Currency != "CNY" && tier.Price.Currency != "USD" {
+			return nil, fmt.Errorf("subscription tier %d: price.currency must be CNY or USD", i+1)
 		}
 		tier.Price.Amount = strings.TrimSpace(tier.Price.Amount)
 		// Initial prices allow four written decimal places; the shared money
