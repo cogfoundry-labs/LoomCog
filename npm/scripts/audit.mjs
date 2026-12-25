@@ -28,6 +28,14 @@ export const acceptedAdvisories = [
       + 'patched node-tar yet). Private release tooling only operates on locally built, SHA-256 verified LoomCog '
       + 'tarballs and never extracts untrusted archives.',
   })),
+  {
+    id: 'GHSA-fc4x-77cm-c82f',
+    node: 'node_modules/npm/node_modules/promzard',
+    expires: '2027-01-09',
+    reason: 'Bundled in the pinned npm 11.21.1 CLI and reached only through interactive npm init prompts; release '
+      + 'tooling only runs pack, publish, view, and dist-tag. Private release tooling only, not shipped in LoomCog '
+      + 'npm packages or Go binaries.',
+  },
 ];
 
 const blocking = new Set(['high', 'critical']);
