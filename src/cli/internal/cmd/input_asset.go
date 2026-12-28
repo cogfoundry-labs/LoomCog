@@ -66,7 +66,7 @@ func newInputAssetUploadCmd(opts *rootOptions) *cobra.Command {
 			defer cancel()
 
 			var resp uploadInputAssetResponse
-			if err := httpClient.UploadInputAsset(ctx, path, client.StreamUploadOptions{
+			if err := httpClient.UploadInputAsset(ctx, path, client.InputAssetUploadOptions{
 				Filename:    filename,
 				ContentType: resolvedContentType,
 			}, &resp); err != nil {

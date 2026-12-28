@@ -289,8 +289,8 @@
     },
     {
       "path": "reference/steps.md",
-      "source_sha256": "8ab1ad5eed8b495a8931c4ee8e696e18a4cd7f98601df98a58fe645476807d86",
-      "generated_sha256": "7a6e655968f6192327d5ca809fafb4c1226c06493de11dfeae6d4a4c01ea2b13"
+      "source_sha256": "25dd8d1d00ece5deb0a93330f5ad62d7a70f96d1977821c29c43f01d46938682",
+      "generated_sha256": "44675b492de33810cce12dcb12113ec47e2d19d4da7c91cda18769141080b4c5"
     },
     {
       "path": "reference/template-syntax.md",

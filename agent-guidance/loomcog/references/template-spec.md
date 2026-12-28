@@ -293,7 +293,7 @@ loomcog template-spec docs examples
   when `standard` (30 s, 1 GiB, 16 input files, 16 MiB output) is not enough
   (240 s, 4 GiB, PID 128, 64 input files, 2 GiB input, 256 MiB output). Code
   accepts text, JSON, image, video, and audio (`audio/wav`, `audio/mpeg`,
-  `audio/mp4`, `audio/ogg`, up to 50 MiB each) inputs. Declare every input (all
+  `audio/mp4`, `audio/ogg`, up to 100 MiB each) inputs. Declare every input (all
   are required and non-null; omit `required`/`nullable`) and at least one named
   output; an `artifact` output may declare optional `minItems` (`>= 0`) and
   `maxItems` (`1..64`) and return `list[str]` to publish a variable-length

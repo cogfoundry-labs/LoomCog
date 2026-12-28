@@ -30,7 +30,7 @@
 
 ## TS-CODE-001：Code 节点
 
-`executionBinding.kind=codeProfile` 时必须提供 `code`；作者无需填写 `profileId`、`profileRevision`。两者均省略时，Core 在校验及创建模板版本时补齐并冻结唯一的运行环境 `python@1`（CPython 3.12，标准库加 Pillow、numpy、pydantic、jinja2、PyAV，并内置 `ffmpeg`、`loomloom_vad` 与 `NotoSansCJKsc` 中文字体）。显式提供时必须是 `python` / `1`；已退役的 `python-pure@1`、`python-image@pillow-12.3.0-1` 会被拒绝并提示省略这两个字段，未知环境不会回退。`executionBinding.resourceClass` 可选 `standard`（默认）或 `large`，档位随版本冻结（standard：30 秒、1 GiB 内存、最多 16 个输入文件、16 MiB 输出；large：240 秒、4 GiB 内存、PID 128、最多 64 个输入文件、2 GiB 输入、256 MiB 输出）。可读取的输入文件为文本、JSON、PNG/JPEG/WebP、MP4/WebM/QuickTime 与 WAV/MP3/M4A/OGG 音频（单音频上限 50 MiB）。不允许作者在执行时安装依赖、访问网络或取得平台 Secret。用户异常的完整消息和 traceback 只在作者执行明细（`loomloom run step-executions`）中显示，Run 与结果行只显示异常类型。
+`executionBinding.kind=codeProfile` 时必须提供 `code`；作者无需填写 `profileId`、`profileRevision`。两者均省略时，Core 在校验及创建模板版本时补齐并冻结唯一的运行环境 `python@1`（CPython 3.12，标准库加 Pillow、numpy、pydantic、jinja2、PyAV，并内置 `ffmpeg`、`loomloom_vad` 与 `NotoSansCJKsc` 中文字体）。显式提供时必须是 `python` / `1`；已退役的 `python-pure@1`、`python-image@pillow-12.3.0-1` 会被拒绝并提示省略这两个字段，未知环境不会回退。`executionBinding.resourceClass` 可选 `standard`（默认）或 `large`，档位随版本冻结（standard：30 秒、1 GiB 内存、最多 16 个输入文件、16 MiB 输出；large：240 秒、4 GiB 内存、PID 128、最多 64 个输入文件、2 GiB 输入、256 MiB 输出）。可读取的输入文件为文本、JSON、PNG/JPEG/WebP、MP4/WebM/QuickTime 与 WAV/MP3/M4A/OGG 音频（单音频上限 100 MiB）。不允许作者在执行时安装依赖、访问网络或取得平台 Secret。用户异常的完整消息和 traceback 只在作者执行明细（`loomloom run step-executions`）中显示，Run 与结果行只显示异常类型。
 
 | `code` 字段 | 合同 |
 | --- | --- |
