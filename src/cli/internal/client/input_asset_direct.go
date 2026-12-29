@@ -29,9 +29,14 @@ type directUploadAuthorization struct {
 	CompleteExpiresAt string            `json:"completeExpiresAt"`
 }
 
-// UploadInputAsset prefers direct OSS uploads. Only an unavailable init endpoint
-// may fall back to the legacy stream; uncertain completions retry the same ticket.
-func (c *Client) UploadInputAsset(ctx context.Context, path string, opts StreamUploadOptions, out any) error {
+// InputAssetUploadOptions configures metadata for direct input asset uploads.
+type InputAssetUploadOptions struct {
+	Filename    string
+	ContentType string
+}
+
+// UploadInputAsset performs a three-step direct OSS upload; uncertain completions retry the same ticket.
+func (c *Client) UploadInputAsset(ctx context.Context, path string, opts InputAssetUploadOptions, out any) error {
 	// Upload phases use request contexts without changing the shared API client's timeout.
 	uploadHTTPClient := *c.httpClient
 	uploadHTTPClient.Timeout = 0
@@ -51,11 +56,9 @@ func (c *Client) UploadInputAsset(ctx context.Context, path string, opts StreamU
 	if !info.Mode().IsRegular() || info.Size() <= 0 {
 		return fmt.Errorf("input file must be a nonempty regular file")
 	}
-	limit := int64(10 << 20)
-	if strings.HasPrefix(opts.ContentType, "video/") {
+	limit := int64(100 << 20)
+	if strings.HasPrefix(strings.ToLower(strings.TrimSpace(opts.ContentType)), "video/") {
 		limit = 200 << 20
-	} else if strings.HasPrefix(opts.ContentType, "audio/") {
-		limit = 50 << 20
 	}
 	if info.Size() > limit {
 		return fmt.Errorf("input file exceeds %d MiB limit", limit>>20)
@@ -76,18 +79,6 @@ func (c *Client) UploadInputAsset(ctx context.Context, path string, opts StreamU
 	err = c.PostJSON(initCtx, "/inputAssets:initDirectUpload", metadata, &auth)
 	cancelInit()
 	if err != nil {
-		var response RequestError
-		if errors.As(err, &response) {
-			var body struct {
-				Code string `json:"code"`
-			}
-			_ = json.Unmarshal([]byte(response.Body), &body)
-			if response.StatusCode == 404 || response.StatusCode == 501 || body.Code == "input_direct_upload_disabled" {
-				streamCtx, cancelStream := context.WithTimeout(ctx, c.inputAssetUploadTimeout)
-				defer cancelStream()
-				return c.PostStreamFile(streamCtx, "/inputAssets:uploadStream", path, opts, out)
-			}
-		}
 		return err
 	}
 	u, err := url.Parse(auth.UploadURL)

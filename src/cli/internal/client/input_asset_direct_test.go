@@ -53,11 +53,11 @@ func TestDirectInputAssetUploadSizeLimits(t *testing.T) {
 		size       int64
 		limitMiB   int
 	}{
-		{"audio above old limit", "audio/mpeg", (10 << 20) + 1, 0},
-		{"20 MiB audio", "audio/wav", 20 << 20, 0},
-		{"50 MiB audio", "audio/mp4", 50 << 20, 0},
-		{"audio too large", "audio/ogg", (50 << 20) + 1, 50},
-		{"image too large", "image/png", (10 << 20) + 1, 10},
+		{"20 MiB image", "image/png", 20 << 20, 0},
+		{"60 MiB audio", "audio/wav", 60 << 20, 0},
+		{"100 MiB audio", "audio/mp4", 100 << 20, 0},
+		{"audio too large", "audio/ogg", (100 << 20) + 1, 100},
+		{"image too large", "image/png", (100 << 20) + 1, 100},
 		{"video too large", "video/mp4", (200 << 20) + 1, 200},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
@@ -91,7 +91,7 @@ func TestDirectInputAssetUploadSizeLimits(t *testing.T) {
 				}
 				return directUploadTestResponse(http.StatusBadRequest, `{"error":"fixture stops after size validation"}`), nil
 			})
-			err = c.UploadInputAsset(context.Background(), path, StreamUploadOptions{Filename: "input", ContentType: tc.mime}, nil)
+			err = c.UploadInputAsset(context.Background(), path, InputAssetUploadOptions{Filename: "input", ContentType: tc.mime}, nil)
 			if tc.limitMiB != 0 {
 				want := fmt.Sprintf("input file exceeds %d MiB limit", tc.limitMiB)
 				if err == nil || err.Error() != want || calls != 0 {
@@ -112,13 +112,11 @@ func TestDirectInputAssetUploadUsesPhaseDeadlinesWithoutChangingOtherRequests(t 
 		name                string
 		timeout, parent     time.Duration
 		init, put, complete time.Duration
-		fallback            bool
 	}{
 		{name: "default", init: 15 * time.Second, put: 65 * time.Minute, complete: 65 * time.Second},
 		{name: "explicit 30 seconds", timeout: 30 * time.Second, init: 15 * time.Second, put: 30 * time.Second, complete: 30 * time.Second},
 		{name: "explicit longer upload", timeout: 90 * time.Minute, init: 15 * time.Second, put: 90 * time.Minute, complete: 65 * time.Second},
 		{name: "parent deadline", parent: 10 * time.Second, init: 10 * time.Second, put: 10 * time.Second, complete: 10 * time.Second},
-		{name: "legacy fallback", init: 15 * time.Second, put: 65 * time.Minute, fallback: true},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			path, authorization := directUploadFixture(t)
@@ -140,10 +138,7 @@ func TestDirectInputAssetUploadUsesPhaseDeadlinesWithoutChangingOtherRequests(t 
 				switch r.URL.Path {
 				case "/loom/v1/inputAssets:initDirectUpload":
 					budget, body = tc.init, authorization
-					if tc.fallback {
-						status, body = http.StatusNotFound, `{}`
-					}
-				case "/private-object", "/loom/v1/inputAssets:uploadStream":
+				case "/private-object":
 					budget = tc.put
 				case "/loom/v1/inputAssets:completeDirectUpload":
 					budget = tc.complete
@@ -166,17 +161,13 @@ func TestDirectInputAssetUploadUsesPhaseDeadlinesWithoutChangingOtherRequests(t 
 				defer cancel()
 			}
 			var result map[string]any
-			if err := c.UploadInputAsset(ctx, path, StreamUploadOptions{Filename: "input.txt", ContentType: "text/plain"}, &result); err != nil {
+			if err := c.UploadInputAsset(ctx, path, InputAssetUploadOptions{Filename: "input.txt", ContentType: "text/plain"}, &result); err != nil {
 				t.Fatal(err)
 			}
 			if result["inputAssetId"] != "ia_result" || calls["/loom/v1/inputAssets:initDirectUpload"] != 1 {
 				t.Fatal("upload did not complete through its authorization")
 			}
-			if tc.fallback {
-				if calls["/loom/v1/inputAssets:uploadStream"] != 1 || calls["/private-object"] != 0 {
-					t.Fatalf("unexpected fallback requests: %v", calls)
-				}
-			} else if calls["/private-object"] != 1 || calls["/loom/v1/inputAssets:completeDirectUpload"] != 1 {
+			if calls["/private-object"] != 1 || calls["/loom/v1/inputAssets:completeDirectUpload"] != 1 {
 				t.Fatalf("unexpected direct requests: %v", calls)
 			}
 			if c.httpClient != originalClient || c.httpClient.Timeout != ordinaryTimeout {
@@ -184,6 +175,43 @@ func TestDirectInputAssetUploadUsesPhaseDeadlinesWithoutChangingOtherRequests(t 
 			}
 			if err := c.GetJSON(context.Background(), "/ordinary", &result); err != nil {
 				t.Fatal(err)
+			}
+		})
+	}
+}
+
+func TestDirectInputAssetUploadPropagatesInitErrorsWithoutFallback(t *testing.T) {
+	for _, tc := range []struct {
+		name   string
+		status int
+		body   string
+	}{
+		{"not found", http.StatusNotFound, `{"error":"not found"}`},
+		{"not implemented", http.StatusNotImplemented, `{"error":"not implemented"}`},
+		{"direct disabled", http.StatusServiceUnavailable, `{"code":"input_direct_upload_disabled","error":"disabled"}`},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			path, _ := directUploadFixture(t)
+			c, err := New(Config{BaseURL: "https://api.example.invalid/loom/v1"})
+			if err != nil {
+				t.Fatal(err)
+			}
+			calls := 0
+			c.httpClient.Transport = directUploadRoundTripFunc(func(r *http.Request) (*http.Response, error) {
+				calls++
+				if r.Body != nil {
+					defer r.Body.Close()
+				}
+				if r.URL.Path != "/loom/v1/inputAssets:initDirectUpload" {
+					t.Fatalf("unexpected fallback request to %s", r.URL.Path)
+				}
+				return directUploadTestResponse(tc.status, tc.body), nil
+			})
+			var result map[string]any
+			err = c.UploadInputAsset(context.Background(), path, InputAssetUploadOptions{Filename: "input.txt", ContentType: "text/plain"}, &result)
+			var reqErr RequestError
+			if !errors.As(err, &reqErr) || reqErr.StatusCode != tc.status || calls != 1 {
+				t.Fatalf("err=%v calls=%d, want status %d without fallback", err, calls, tc.status)
 			}
 		})
 	}
@@ -222,7 +250,7 @@ func TestDirectInputAssetUploadStopsOnTimeoutOrCancellation(t *testing.T) {
 				return nil, r.Context().Err()
 			})
 			var result map[string]any
-			err = c.UploadInputAsset(ctx, path, StreamUploadOptions{Filename: "input.txt", ContentType: "text/plain"}, &result)
+			err = c.UploadInputAsset(ctx, path, InputAssetUploadOptions{Filename: "input.txt", ContentType: "text/plain"}, &result)
 			want := context.DeadlineExceeded
 			if cancelParent {
 				want = context.Canceled
@@ -269,7 +297,7 @@ func TestDirectInputAssetUploadReportsSafeTransportErrorKinds(t *testing.T) {
 				return nil, &url.Error{Op: "Put", URL: r.URL.String(), Err: tc.err}
 			})
 			var result map[string]any
-			err = c.UploadInputAsset(t.Context(), path, StreamUploadOptions{Filename: "input.txt", ContentType: "text/plain"}, &result)
+			err = c.UploadInputAsset(t.Context(), path, InputAssetUploadOptions{Filename: "input.txt", ContentType: "text/plain"}, &result)
 			if err == nil || !strings.Contains(err.Error(), "object upload failed ("+tc.kind+")") {
 				t.Fatalf("error=%v, want safe category %s", err, tc.kind)
 			}
@@ -362,7 +390,7 @@ func TestDirectInputAssetUploadSeparatesCredentialsAndRetriesCompletion(t *testi
 			}
 			c.httpClient.Transport = storage.Client().Transport
 			var result map[string]any
-			if e = c.UploadInputAsset(context.Background(), path, StreamUploadOptions{Filename: "input.txt", ContentType: "text/plain"}, &result); e != nil {
+			if e = c.UploadInputAsset(context.Background(), path, InputAssetUploadOptions{Filename: "input.txt", ContentType: "text/plain"}, &result); e != nil {
 				t.Fatal(e)
 			}
 			if initCount != 1 || putCount != 1 || completeCount != 2 || result["inputAssetId"] != "ia_result" {

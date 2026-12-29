@@ -1,9 +1,9 @@
 {
   "owner": "loomloom-docs",
-  "source_revision": "sha256:788d8b68841b46d41e181f4906d29048d9856a1d5eac67988392e53fb329e120",
-  "english_revision": "sha256:30f477abfcece79f8a45c976d042397f10456d5363a0119752cf1c311efdb5ac",
-  "chinese_revision": "sha256:42d4076492f19477f1a8b32535433fce5aa6d9d36d3534963a9734d9bce5ceae",
-  "generated_revision": "sha256:3936aa2bcf572928e43d0f18680f22926eba1ecc34a83487a687d7110e0a760f",
+  "source_revision": "sha256:ef7b601b7c4fc9ee03557fd7844c6a6cb1dd2b551d2721e7b09aefa57ec743b4",
+  "english_revision": "sha256:02bfcf06635d9c47b1797a75d8490108c7a77cee1d4acaa06704ae27961f913d",
+  "chinese_revision": "sha256:157d76089db69f38641dbc5bceed20e11910a5549ae6dd050b71667995e7fb9d",
+  "generated_revision": "sha256:c56af37b335a55635a6012f54ea7cb196b11cdf031202485843fec4ab71a8368",
   "generator": "loomloom-template-docs/v2",
   "default_language": "en",
   "languages": [

@@ -2,24 +2,158 @@ package cmd
 
 import (
 	"bytes"
-	"crypto/sha256"
+	"crypto/md5"
+	"encoding/base64"
 	"encoding/hex"
 	"encoding/json"
+	"hash/crc64"
 	"io"
 	"net/http"
 	"net/http/httptest"
-	"net/url"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
+	"sync/atomic"
 	"testing"
 	"time"
 )
 
-func TestInputAssetUploadFallsBackToStreamEndpoint(t *testing.T) {
+type roundTripFunc func(*http.Request) (*http.Response, error)
+
+func (f roundTripFunc) RoundTrip(r *http.Request) (*http.Response, error) {
+	return f(r)
+}
+
+func startDirectInputAssetTestServer(
+	t *testing.T,
+	wantPayload []byte,
+	wantFilename string,
+	wantContentType string,
+	assetID string,
+) *httptest.Server {
+	t.Helper()
+
+	sum := md5.Sum(wantPayload)
+	wantMD5Hex := hex.EncodeToString(sum[:])
+	wantMD5B64 := base64.StdEncoding.EncodeToString(sum[:])
+	crc := crc64.New(crc64.MakeTable(crc64.ECMA))
+	_, _ = crc.Write(wantPayload)
+	wantCRC := strconv.FormatUint(crc.Sum64(), 10)
+
+	var putCalled, completeCalled atomic.Bool
+	const uploadHost = "storage.example.invalid"
+
+	baseTransport := http.DefaultTransport
+	http.DefaultTransport = roundTripFunc(func(r *http.Request) (*http.Response, error) {
+		if r.URL.Host == uploadHost {
+			if r.Method != http.MethodPut || r.URL.Path != "/direct-object" {
+				t.Fatalf("unexpected OSS request: %s %s", r.Method, r.URL.Path)
+			}
+			if r.Header.Get("Authorization") != "" {
+				t.Fatal("platform Authorization leaked to OSS PUT")
+			}
+			if r.Header.Get("Content-MD5") != wantMD5B64 || r.Header.Get("Content-Type") != wantContentType {
+				t.Fatalf("unexpected OSS headers: %v", r.Header)
+			}
+			body, err := io.ReadAll(r.Body)
+			_ = r.Body.Close()
+			if err != nil {
+				t.Fatalf("read OSS PUT body: %v", err)
+			}
+			if !bytes.Equal(body, wantPayload) {
+				t.Fatalf("uploaded bytes mismatch: got %d, want %d", len(body), len(wantPayload))
+			}
+			putCalled.Store(true)
+			header := make(http.Header)
+			header.Set("x-oss-hash-crc64ecma", wantCRC)
+			return &http.Response{
+				StatusCode: http.StatusOK,
+				Header:     header,
+				Body:       io.NopCloser(strings.NewReader("")),
+			}, nil
+		}
+		return baseTransport.RoundTrip(r)
+	})
+	t.Cleanup(func() {
+		http.DefaultTransport = baseTransport
+	})
+
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/loom/v1/inputAssets:initDirectUpload":
+			var meta struct {
+				Filename  string `json:"filename"`
+				MimeType  string `json:"mimeType"`
+				SizeBytes int64  `json:"sizeBytes"`
+				MD5       string `json:"md5"`
+				CRC64     string `json:"crc64"`
+			}
+			if err := json.NewDecoder(r.Body).Decode(&meta); err != nil {
+				t.Errorf("decode initDirectUpload: %v", err)
+				http.Error(w, "invalid initDirectUpload payload", http.StatusBadRequest)
+				return
+			}
+			if meta.Filename != wantFilename || meta.MimeType != wantContentType || meta.SizeBytes != int64(len(wantPayload)) || meta.MD5 != wantMD5Hex || meta.CRC64 != wantCRC {
+				t.Errorf("unexpected init metadata: %+v", meta)
+				http.Error(w, "unexpected initDirectUpload metadata", http.StatusBadRequest)
+				return
+			}
+			w.Header().Set("Content-Type", "application/json")
+			_ = json.NewEncoder(w).Encode(map[string]any{
+				"ticket":    "ticket-1",
+				"uploadUrl": "https://" + uploadHost + "/direct-object?sig=1",
+				"headers": map[string]string{
+					"Content-MD5":            wantMD5B64,
+					"Content-Length":         strconv.Itoa(len(wantPayload)),
+					"Content-Type":           wantContentType,
+					"x-oss-object-acl":       "private",
+					"x-oss-forbid-overwrite": "true",
+				},
+				"uploadExpiresAt":   time.Now().Add(time.Hour).UTC().Format(time.RFC3339),
+				"completeExpiresAt": time.Now().Add(24 * time.Hour).UTC().Format(time.RFC3339),
+			})
+		case "/loom/v1/inputAssets:completeDirectUpload":
+			if !putCalled.Load() {
+				t.Error("completeDirectUpload called before OSS PUT")
+				http.Error(w, "OSS PUT not completed", http.StatusConflict)
+				return
+			}
+			var body struct {
+				Ticket string `json:"ticket"`
+			}
+			if err := json.NewDecoder(r.Body).Decode(&body); err != nil || body.Ticket != "ticket-1" {
+				t.Errorf("unexpected complete body: %+v err=%v", body, err)
+				http.Error(w, "invalid completeDirectUpload payload", http.StatusBadRequest)
+				return
+			}
+			completeCalled.Store(true)
+			w.Header().Set("Content-Type", "application/json")
+			w.WriteHeader(http.StatusCreated)
+			_ = json.NewEncoder(w).Encode(map[string]any{
+				"inputAssetId": assetID,
+				"filename":     wantFilename,
+				"mimeType":     wantContentType,
+				"sizeBytes":    len(wantPayload),
+				"uploadedAt":   1700000000,
+				"expiresAt":    nil,
+			})
+		default:
+			t.Errorf("unexpected API request: %s %s", r.Method, r.URL.Path)
+			http.Error(w, "unexpected API path", http.StatusNotFound)
+		}
+	}))
+	t.Cleanup(func() {
+		server.Close()
+		if !t.Failed() && (!putCalled.Load() || !completeCalled.Load()) {
+			t.Errorf("direct upload incomplete: put=%t complete=%t", putCalled.Load(), completeCalled.Load())
+		}
+	})
+	return server
+}
+
+func TestInputAssetUploadUsesDirectUploadFlow(t *testing.T) {
 	payload := []byte("\x00\x00\x00\x18ftypmp42\x00\x00\x00\x00mp42isom-sample-video-bytes")
-	sum := sha256.Sum256(payload)
-	wantSHA := hex.EncodeToString(sum[:])
 
 	dir := t.TempDir()
 	videoPath := filepath.Join(dir, "产品实拍 01.mp4")
@@ -27,37 +161,7 @@ func TestInputAssetUploadFallsBackToStreamEndpoint(t *testing.T) {
 		t.Fatalf("write temp video: %v", err)
 	}
 
-	var gotPath, gotContentType, gotFilename, gotSHA string
-	var gotContentLength int64
-	var gotBody []byte
-
-	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.URL.Path == "/loom/v1/inputAssets:initDirectUpload" {
-			w.WriteHeader(http.StatusNotFound)
-			return
-		}
-
-		gotPath = r.URL.Path
-		gotContentType = r.Header.Get("Content-Type")
-		gotFilename = r.Header.Get("X-Filename")
-		gotSHA = r.Header.Get("X-Content-SHA256")
-		gotContentLength = r.ContentLength
-		var err error
-		gotBody, err = io.ReadAll(r.Body)
-		if err != nil {
-			t.Fatalf("read body: %v", err)
-		}
-		w.Header().Set("Content-Type", "application/json")
-		w.WriteHeader(http.StatusCreated)
-		_ = json.NewEncoder(w).Encode(map[string]any{
-			"inputAssetId": "ia-video-1",
-			"filename":     "产品实拍 01.mp4",
-			"mimeType":     "video/mp4",
-			"sizeBytes":    len(payload),
-			"uploadedAt":   1700000000,
-		})
-	}))
-	defer server.Close()
+	server := startDirectInputAssetTestServer(t, payload, "产品实拍 01.mp4", "video/mp4", "ia-video-1")
 
 	var stdout bytes.Buffer
 	opts := &rootOptions{
@@ -71,26 +175,6 @@ func TestInputAssetUploadFallsBackToStreamEndpoint(t *testing.T) {
 	cmd.SetArgs([]string{videoPath})
 	if err := cmd.Execute(); err != nil {
 		t.Fatalf("Execute failed: %v", err)
-	}
-
-	if gotPath != "/loom/v1/inputAssets:uploadStream" {
-		t.Fatalf("path=%q want /loom/v1/inputAssets:uploadStream", gotPath)
-	}
-	if gotContentType != "video/mp4" {
-		t.Fatalf("Content-Type=%q want video/mp4", gotContentType)
-	}
-	unescaped, err := url.PathUnescape(gotFilename)
-	if err != nil || unescaped != "产品实拍 01.mp4" {
-		t.Fatalf("X-Filename=%q unescaped=%q err=%v", gotFilename, unescaped, err)
-	}
-	if gotSHA != wantSHA {
-		t.Fatalf("X-Content-SHA256=%q want %q", gotSHA, wantSHA)
-	}
-	if gotContentLength != int64(len(payload)) {
-		t.Fatalf("Content-Length=%d want %d", gotContentLength, len(payload))
-	}
-	if !bytes.Equal(gotBody, payload) {
-		t.Fatalf("uploaded bytes mismatch: got %d bytes, want %d", len(gotBody), len(payload))
 	}
 
 	var resp uploadInputAssetResponse
@@ -146,29 +230,14 @@ func TestResolveInputAssetUploadTimeout(t *testing.T) {
 }
 
 func TestInputAssetUploadTextOutput(t *testing.T) {
+	payload := []byte("hello world")
 	dir := t.TempDir()
 	txtPath := filepath.Join(dir, "brief.txt")
-	if err := os.WriteFile(txtPath, []byte("hello world"), 0o600); err != nil {
+	if err := os.WriteFile(txtPath, payload, 0o600); err != nil {
 		t.Fatalf("write temp file: %v", err)
 	}
 
-	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.URL.Path == "/loom/v1/inputAssets:initDirectUpload" {
-			w.WriteHeader(http.StatusNotFound)
-			return
-		}
-
-		if r.URL.Path != "/loom/v1/inputAssets:uploadStream" {
-			t.Fatalf("unexpected path: %s", r.URL.Path)
-		}
-		if r.Header.Get("Content-Type") != "text/plain" {
-			t.Fatalf("Content-Type=%q want text/plain", r.Header.Get("Content-Type"))
-		}
-		w.Header().Set("Content-Type", "application/json")
-		w.WriteHeader(http.StatusCreated)
-		_, _ = w.Write([]byte(`{"inputAssetId":"ia-txt-1","filename":"brief.txt","mimeType":"text/plain","sizeBytes":11,"uploadedAt":1700000000}`))
-	}))
-	defer server.Close()
+	server := startDirectInputAssetTestServer(t, payload, "brief.txt", "text/plain", "ia-txt-1")
 
 	var stdout bytes.Buffer
 	opts := &rootOptions{
