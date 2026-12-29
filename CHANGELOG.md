@@ -12,7 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [v0.12.1] - 2026-12-29
+## [v0.13.0] - 2026-12-29
 
 Verified against LoomLoom Server `v0.34.0`.
 
