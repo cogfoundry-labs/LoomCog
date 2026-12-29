@@ -12,6 +12,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [v0.12.1] - 2026-12-29
+
+Verified against LoomLoom Server `v0.34.0`.
+
+### Changed
+- `loomcog input-asset upload` now uploads exclusively through the three-step
+  direct upload contract (`:initDirectUpload` / `:completeDirectUpload`),
+  removing the retired `:uploadStream` fallback and aligning TemplateSpec /
+  bundled Skill references with the 100 MiB non-video input asset limit.
+
 ## [v0.12.0] - 2026-12-29
 
 Verified against LoomLoom Server `v0.32.0` and `v0.33.0`.
