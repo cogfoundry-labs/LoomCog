@@ -12,6 +12,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [v0.12.0] - 2026-12-29
+
+Verified against LoomLoom Server `v0.32.0` and `v0.33.0`.
+
+### Added
+- `listing publish` and `listing payment-settings` `--subscription-tiers-file`
+  validation now supports `USD` in addition to `CNY`, aligning with overseas
+  CogFoundry USD market and subscription settlement.
+
 ## [v0.11.0] - 2026-12-14
 
 ### Changed

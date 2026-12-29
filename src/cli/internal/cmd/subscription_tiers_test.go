@@ -29,6 +29,7 @@ func TestInitialSubscriptionTiersValidateMoneyAndExplicitFields(t *testing.T) {
 		name, content, wantError string
 	}{
 		{"zero", `[{"tierType":"monthly","price":{"amount":"0","currency":"CNY"},"enabled":true}]`, ""},
+		{"usd_valid", `[{"tierType":"monthly","price":{"amount":"9.99","currency":"USD"},"enabled":true}]`, ""},
 		{"minimum", `[{"tierType":"yearly","price":{"amount":"0.0001","currency":"CNY"},"enabled":true}]`, ""},
 		{"four_decimals", `[{"tierType":"monthly","price":{"amount":"0.0100","currency":"CNY"},"enabled":true}]`, ""},
 		{"both_enabled", `[{"tierType":"monthly","price":{"amount":"0.01","currency":"CNY"},"enabled":true},{"tierType":"yearly","price":{"amount":"0.02","currency":"CNY"},"enabled":true}]`, ""},
@@ -51,8 +52,8 @@ func TestInitialSubscriptionTiersValidateMoneyAndExplicitFields(t *testing.T) {
 		{"precision", `[{"tierType":"monthly","price":{"amount":"0.00001","currency":"CNY"},"enabled":true}]`, "four decimal places"},
 		{"overflow", `[{"tierType":"monthly","price":{"amount":"922337203685.4776","currency":"CNY"},"enabled":true}]`, "too large"},
 		{"exponent", `[{"tierType":"monthly","price":{"amount":"1e-2","currency":"CNY"},"enabled":true}]`, "decimal string"},
-		{"missing_currency", `[{"tierType":"monthly","price":{"amount":"0"},"enabled":true}]`, "currency must be CNY"},
-		{"wrong_currency", `[{"tierType":"monthly","price":{"amount":"0.01","currency":"USD"},"enabled":true}]`, "currency must be CNY"},
+		{"missing_currency", `[{"tierType":"monthly","price":{"amount":"0"},"enabled":true}]`, "currency must be CNY or USD"},
+		{"wrong_currency", `[{"tierType":"monthly","price":{"amount":"0.01","currency":"EUR"},"enabled":true}]`, "currency must be CNY or USD"},
 		{"missing_enabled", `[{"tierType":"monthly","price":{"amount":"0.01","currency":"CNY"}}]`, "explicit boolean"},
 		{"null_enabled", `[{"tierType":"monthly","price":{"amount":"0.01","currency":"CNY"},"enabled":null}]`, "explicit boolean"},
 		{"string_enabled", `[{"tierType":"monthly","price":{"amount":"0.01","currency":"CNY"},"enabled":"true"}]`, "JSON array"},
